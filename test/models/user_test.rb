@@ -128,6 +128,17 @@ class UserTest < ActiveSupport::TestCase
     assert_not user.reload.show_balance_updates?
   end
 
+  test "the tags column is shown until the user turns it off" do
+    user = users(:family_admin)
+    assert user.show_tags_column?
+
+    user.update_show_tags_column("false")
+    assert_not user.reload.show_tags_column?
+
+    user.update_show_tags_column("true")
+    assert user.reload.show_tags_column?
+  end
+
   test "should be valid" do
     assert @user.valid?, @user.errors.full_messages.to_sentence
   end

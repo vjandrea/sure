@@ -124,6 +124,11 @@ module TransactionsHelper
     TRANSACTION_ROW_SOURCES.flat_map { |pattern| Dir[Rails.root.join(pattern).to_s] }.sort.map { |file| File.read(file) }.join
   ).first(16)
 
+  # Whether transaction rows and the list header include the Tags column.
+  def show_tags_column?
+    Current.user.nil? || Current.user.show_tags_column?
+  end
+
   # Fragment cache key for one row of the transactions list. Everything the
   # row shows or branches on is part of the key, so any change renders the
   # row fresh:
@@ -162,6 +167,7 @@ module TransactionsHelper
       ENV["BUILD_COMMIT_SHA"].presence || (@app_version ||= Sure.version.to_s),
       I18n.locale,
       Current.user&.id,
+      show_tags_column?,
       Current.family&.currency,
       Current.family&.locale,
       view_ctx,

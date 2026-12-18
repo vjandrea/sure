@@ -5,6 +5,8 @@ en:
       show:
         show_balance_updates: Synced balance updates
         show_balance_updates_hint: Always list the daily balances that bank syncing records in the activity of linked accounts
+        show_tags_column: Tags column
+        show_tags_column_hint: Show tags in the transactions list. Turn off to give transaction names more room
         country: Country
         currency: Currency
         date_format: Date format

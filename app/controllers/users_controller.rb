@@ -30,7 +30,8 @@ class UsersController < ApplicationController
       # Lives in the preferences JSON, written under a row lock so concurrent
       # preference writes aren't lost, rather than through update below.
       @user.update_show_balance_updates(user_params[:show_balance_updates]) if user_params.key?(:show_balance_updates)
-      if @user.update(user_params.except(:redirect_to, :delete_profile_image, :show_balance_updates))
+      @user.update_show_tags_column(user_params[:show_tags_column]) if user_params.key?(:show_tags_column)
+      if @user.update(user_params.except(:redirect_to, :delete_profile_image, :show_balance_updates, :show_tags_column))
         @user.profile_image.purge if should_purge_profile_image?
 
         # Add a special notice if AI was just enabled or disabled
@@ -129,7 +130,7 @@ class UsersController < ApplicationController
       params.require(:user).permit(
         :first_name, :last_name, :email, :profile_image, :redirect_to, :delete_profile_image, :onboarded_at,
         :show_sidebar, :default_period, :default_account_order, :show_ai_sidebar, :ai_enabled, :theme, :set_onboarding_preferences_at, :set_onboarding_goals_at, :locale,
-        :rule_prompts_disabled, :show_balance_updates,
+        :rule_prompts_disabled, :show_balance_updates, :show_tags_column,
         family_attributes: family_attrs,
         goals: []
       )

@@ -12,6 +12,19 @@ class TransactionsControllerTest < ActionDispatch::IntegrationTest
   # Bills has always linked out to transactions. Until now nothing linked back,
   # so a transaction that settled a bill was a dead end. The link-back is part
   # of the preview-gated bills surface, so the viewer needs the flag.
+  test "index leaves out the tags column when the user has hidden it" do
+    get transactions_url
+    assert_select "p", text: I18n.t("transactions.form.tags_label")
+    assert_select "[data-tag-fit-bounds='1']"
+
+    @user.update_show_tags_column(false)
+    get transactions_url
+
+    assert_response :success
+    assert_select "p", text: I18n.t("transactions.form.tags_label"), count: 0
+    assert_select "[data-tag-fit-bounds='1']", count: 0
+  end
+
   test "index lazy loads filters with selected merchants in the frame URL" do
     get transactions_url(q: { merchants: [ "Amazon" ] })
 

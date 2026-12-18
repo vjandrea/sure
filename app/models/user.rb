@@ -776,6 +776,18 @@ class User < ApplicationRecord
     with_locked_preferences { |prefs| prefs["show_balance_updates"] = shown }
   end
 
+  # Whether the transactions list shows the Tags column. On until turned off in
+  # Settings > Preferences, which gives the transaction name that width.
+  def show_tags_column?
+    preferences&.dig("show_tags_column") != false
+  end
+
+  # @param value [Boolean, String] a form value such as "true" or "false"
+  def update_show_tags_column(value)
+    shown = ActiveModel::Type::Boolean.new.cast(value) != false
+    with_locked_preferences { |prefs| prefs["show_tags_column"] = shown }
+  end
+
   MANUAL_ACCOUNT_ORDER_LIMIT = 500
 
   # Drag-and-drop order of accounts per account group, keyed by accountable

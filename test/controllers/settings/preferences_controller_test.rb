@@ -40,6 +40,15 @@ class Settings::PreferencesControllerTest < ActionDispatch::IntegrationTest
     assert_match I18n.t("settings.preferences.show.show_balance_updates"), response.body
   end
 
+  test "every user sees the tags column toggle, on by default" do
+    sign_in users(:family_member)
+    get settings_preferences_url
+
+    assert_response :success
+    assert_select "input[type=checkbox][name='user[show_tags_column]'][checked]"
+    assert_match I18n.t("settings.preferences.show.show_tags_column"), response.body
+  end
+
   test "members do not see the investing-as-spending toggle" do
     sign_in users(:family_member)
     get settings_preferences_url

@@ -142,6 +142,16 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_equal [ "net_worth" ], @user.preferences["section_order"]
   end
 
+  test "any member can hide the tags column for themselves" do
+    sign_in @member = users(:family_member)
+
+    patch user_url(@member), params: { user: { redirect_to: "preferences", show_tags_column: "false" } }
+
+    assert_redirected_to settings_preferences_url
+    assert_not @member.reload.show_tags_column?
+    assert @user.reload.show_tags_column?
+  end
+
   test "non-admin cannot enable manual reconciliation" do
     sign_in @member = users(:family_member)
 

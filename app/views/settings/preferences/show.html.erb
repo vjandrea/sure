@@ -44,6 +44,11 @@
               checked: @user.show_balance_updates?, checked_value: "true", unchecked_value: "false",
               "aria-labelledby": "show_balance_updates_label", data: { auto_submit_form_target: "auto" }) %>
       </div>
+      <%= render DS::SettingRow.new(label: t(".show_tags_column"), hint: t(".show_tags_column_hint")) do |row| %>
+        <%= render DS::Toggle.new(id: "user_show_tags_column", name: "user[show_tags_column]",
+              checked: @user.show_tags_column?, checked_value: "true", unchecked_value: "false",
+              "aria-labelledby": row.label_id, "aria-describedby": row.hint_id, data: { auto_submit_form_target: "auto" }) %>
+      <% end %>
     <% end %>
   </div>
 <% end %>
